@@ -1,1 +1,91 @@
+# NOMBRE : DEILY ESMERALDA RINCÓN DURÁN
+# GRUPO :  213022_884
+# CURSO : FUNDAMENTOS DE PROGRAMACIÓN
+# PROGRAMA : INGENERIA DE SISTEMAS
+#------------------------------------------------
 
+# Se debe recorrer la matriz
+# Sumar las horas de cada empleado
+# Mostrar el total de horas trabajadas por cada empleado 
+# Se debe clasificar si es >40 como "Sobretiempo" y si es <40 como "Horario estándar"
+# Mostrar resultdos
+
+def calcular_horas(horas):
+    return sum(horas)
+
+def clasificar_jornada(total):
+    if total > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+
+def imprimir_matriz(recursos):
+    print("\nMATRIZ DE HORAS")
+    for recurso in recursos:
+       
+       print("Horas trabajadas:")
+       print("Nombre:", recurso [0])
+       print("Lunes:", recurso[1])
+       print("Martes:", recurso[2])
+       print("Miércoles:", recurso[3])
+       print("Jueves:", recurso[4])
+       print("Viernes:", recurso[5])
+       print("--------------------------")
+
+
+def reporte_horas(recursos):
+    print("\nREPORTE DE HORAS SEMANALES")
+    print("-" * 50)
+
+    for recurso in recursos:
+
+        nombre = recurso[0]
+        total = calcular_horas(recurso[1:])
+        clasificacion = clasificar_jornada(total)
+
+        print("Nombre:", nombre)
+        print("Total horas:", total)
+        print("Clasificación:", clasificacion)
+        print("-" * 50)
+
+
+def menu():
+
+    print("\nMENU PRINCIPAL")
+    print("1. Imprimir matriz")
+    print("2. Mostrar reporte")
+    print("3. Salir")
+    
+    opcion = int(input("seleccione una opción (1-3):"))
+    return opcion
+
+
+def main():
+
+    recursos = [
+        ["Ana", 8, 8, 9, 10, 8],
+        ["Luis", 7, 8, 8, 8, 7],
+        ["Maria", 9, 9, 8, 9, 10],
+        ["Carlos", 8, 8, 8, 8, 8]
+    ]
+
+    while True:
+
+        op = menu()
+
+        if op == 1:
+            imprimir_matriz(recursos)
+
+        elif op == 2:
+            reporte_horas(recursos)
+
+        elif op == 3:
+            print("Programa finalizado.")
+            break
+
+        else:
+            print("Opción no válida")
+
+
+main()
